@@ -15,8 +15,12 @@ import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 
 import backend.Enum.EnumPersonalData;
-import backend.entity.PersonalDataEntity;
+
+import backend.dtos.Request.PatientRequestDto;
+import static backend.Enum.EnumPersonalData.NOT_PATIENTS;
+
 import backend.service.PersonalDataService;
+
 
 /**
  *
@@ -37,9 +41,9 @@ public class PersonalDataController {
     @ApiOperation("Cria um novo paciente")
     @CrossOrigin(origins = "http://localhost:4200")
     @PostMapping
-    public ResponseEntity creationFromPatient(@RequestBody PersonalDataEntity personalData) {
+    public ResponseEntity creationFromPatient(@RequestBody PatientRequestDto patientDto) {
 
-        EnumPersonalData returnEnum = patientService.creationFromPatient(personalData);
+        EnumPersonalData returnEnum = patientService.creationFromPatient(patientDto);
 
         if(returnEnum.getActive()) {
             return new ResponseEntity(String.format("%s", returnEnum.getDescription()), HttpStatus.CREATED);
@@ -55,54 +59,18 @@ public class PersonalDataController {
     public ResponseEntity listAllPatient() {
         
         if(patientService.listAllPatient().isEmpty()) {
-            return new ResponseEntity("Dados de pacientes inexistentes",HttpStatus.NOT_FOUND);
+            return new ResponseEntity(NOT_PATIENTS, HttpStatus.NOT_FOUND);
         } else {
             return new ResponseEntity(patientService.listAllPatient(), HttpStatus.OK);
         }
         
     }
 
-    @ApiOperation("Busca um paciente por ID")
-    @CrossOrigin(origins = "http://localhost:4200")
-    @GetMapping(path = {"/{id}"})
-    public ResponseEntity listPatient(@PathVariable long id) {
-                      
-        if(patientService.listPatient(id) != null) {
-            return new ResponseEntity(patientService.listPatient(id), HttpStatus.OK);
-        } else {
-            return new ResponseEntity("Dados de paciente inexistente", HttpStatus.NOT_FOUND);
-        }
-        
-    }
-
-    @ApiOperation("Edita os dados de um paciente")
-    @CrossOrigin(origins = "http://localhost:4200")
-    @PutMapping(path = {"/{id}"})
-    public ResponseEntity editDataPatient(@PathVariable long id,
-                                      @RequestBody PersonalDataEntity personalData) {
-
-        EnumPersonalData returnEnum = patientService.editDataPatient(id, personalData);
-
-        if(returnEnum.getActive()) {
-            return new ResponseEntity(String.format("%s", returnEnum.getDescription()), HttpStatus.OK);
-        } else {
-            return new ResponseEntity(String.format("%s", returnEnum.getDescription()), HttpStatus.NOT_FOUND);
-        }
-        
-    }
-
     @ApiOperation("Desabilita um paciente")
     @CrossOrigin(origins = "http://localhost:4200")
-    @PutMapping(path = {"/desabilitar"})
-    public ResponseEntity disablePatient(@RequestBody PersonalDataEntity personalData) {
-
-        EnumPersonalData returnEnum = patientService.disablePatient(personalData);
-
-        if(!returnEnum.getActive()) {
-            return new ResponseEntity(String.format("%s", returnEnum.getDescription()), HttpStatus.OK);
-        } else {
-            return new ResponseEntity(String.format("%s", returnEnum.getDescription()), HttpStatus.NOT_MODIFIED);
-        }
+    @PutMapping("/desabilitar/{id}")
+    public ResponseEntity<String> disablePatient(@PathVariable long id) {
+        return ResponseEntity.ok(patientService.disablePatient(id).getDescription());
     }
 
 }

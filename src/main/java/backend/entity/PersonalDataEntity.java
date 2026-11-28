@@ -3,7 +3,6 @@ package backend.entity;
 import javax.persistence.*;
 import javax.validation.constraints.NotBlank;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.*;
 
 /**
@@ -37,25 +36,9 @@ public class PersonalDataEntity {
    @NotBlank(message = "With whom you live may not be empty or null")
    private String withWhomLive;
 
-   // Apresenta alguma alergia?
-   @NotBlank(message = "Allergy may not be empty or null")
-   private String allergy;
-
-   // Utiliza ou já utilizou alguma medicação?
-   @NotBlank(message = "Do you use or have you ever used any medication may not be empty or null")
-   private String medication;
-
-   // Equipe de profissionais que acompanham a criança
-   @NotBlank(message = "Team of professionals who accompany the child may not be empty or null")
-   private String professionalsWhoAccompany;
-
    // Escola
    @NotBlank(message = "School may not be empty or null")
    private String school;
-
-   // Religião
-   @NotBlank(message = "Religion may not be empty or null")
-   private String religion;
 
    // Queixas da família
    @NotBlank(message = "Family complaints may not be empty or null")
@@ -68,6 +51,10 @@ public class PersonalDataEntity {
    private PregnancyBirthEntity pregnancyBirth;
 
    //@JsonIgnore
+   @OneToOne(mappedBy = "personalDataMedicalHistory")
+   private MedicalHistoryEntity medicalHistory;
+
+   //@JsonIgnore
    @OneToOne(mappedBy = "personalDataDevelopmentData")
    private DevelopmentDataEntity developmentData;
 
@@ -78,6 +65,10 @@ public class PersonalDataEntity {
    //@JsonIgnore
    @OneToOne(mappedBy = "personalDataUnfurl")
    private UnfurlEntity unfurl;
+
+    //@JsonIgnore
+    @OneToOne(mappedBy = "personalDataPlay")
+    private PlayEntity play;
 
    //@JsonIgnore
    @OneToOne(mappedBy = "personalDataDailyLivingActivities")

@@ -28,6 +28,14 @@ public class FoodEntity {
     @NotBlank(message = "Choking on food or liquids may not be empty or null")
     private String chokingOnFoodOrLiquids;
 
+    // Apresenta seletividade?
+    @NotBlank(message = "Features selectivity may not be empty or null")
+    private String featuresSelectivity;
+
+    // Criança consegue permanecer sentada para comer? É necessário usar distrações ou recursos para manter sua atenção?
+    @NotBlank(message = "Child can remain seated to eat may not be empty or null")
+    private String childCanRemainSeatedEat;
+
     @OneToOne
     @JoinColumn(name = "personalData_id")
     private PersonalDataEntity personalDataFood;

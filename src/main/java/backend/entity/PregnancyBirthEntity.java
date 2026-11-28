@@ -34,7 +34,7 @@ public class PregnancyBirthEntity {
 
     // Como foi a amamentação, apresentou dificuldades de sucção?
     @NotBlank(message = "How was breastfeeding, did you have any sucking difficulties may not be empty or null")
-    private String howWasBreastfeedingDidYouHaveAnySuckingDifficulties;
+    private String breastfeedingDifficulties;
 
     @OneToOne
     @JoinColumn(name = "personalData_id")

@@ -26,7 +26,7 @@ public class DevelopmentDataEntity {
 
     // Era um bebê agitado, chorava muito?
     @NotBlank(message = "He was a fussy baby, he cried a lot may not be empty or null")
-    private String heWasFussyBaby_heCriedLot;
+    private String heWasFussyBabyHeCriedLot;
 
     // Controle cervical
     @NotBlank(message = "Cervical control may not be empty or null")
@@ -58,7 +58,7 @@ public class DevelopmentDataEntity {
 
     // Houve atraso no desenvolvimento da linguagem? Consegue se comunicar de maneira efetiva?
     @NotBlank(message = "There was a delay in language development, can communicate effectively may not be empty or null")
-    private String thereWasDelayLanguageDevelopment_canCommunicateEffectively;
+    private String canCommunicateEffectively;
 
     @OneToOne
     @JoinColumn(name = "personalData_id")

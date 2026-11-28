@@ -26,7 +26,7 @@ public class DailyLivingActivitiesEntity {
 
     // Vestir-se/despir-se
     @NotBlank(message = "Dressing/undressing may not be empty or null")
-    private String dressing_undressing;
+    private String dressingUndressing;
 
     // Escovar os dentes
     @NotBlank(message = "Brush your teeth may not be empty or null")
@@ -35,6 +35,10 @@ public class DailyLivingActivitiesEntity {
     // Tomar banho
     @NotBlank(message = "Have a bath may not be empty or null")
     private String haveBath;
+
+    // Uso do Banheiro
+    @NotBlank(message = "Bathroom Use may not be empty or null")
+    private String bathroomUse;
 
     // Asseio pessoal: Resistência ou irritabilidade excessivas para pentear e cortar cabelos, cortar unhas, lavar ou limpar o rosto, lavar as mãos
     @NotBlank(message = "Personal cleanliness: Excessive resistance or irritability when combing and cutting hair, cutting nails, washing or cleaning the face, washing hands may not be empty or null")

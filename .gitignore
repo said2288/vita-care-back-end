@@ -1,0 +1,9 @@
+# Environment
+.env
+.env.*
+
+# Maven
+target/
+
+# IntelliJ
+.idea/

@@ -26,7 +26,7 @@ public class UnfurlEntity {
 
     // Já realizou o processo de desfralde?
     @NotBlank(message = "Have you already gone through the potty training process may not be empty or null")
-    private String haveYouAlreadyGoneThroughPottyTrainingProcess;
+    private String pottyTrainingCompleted;
 
     @OneToOne
     @JoinColumn(name = "personalData_id")
