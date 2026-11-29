@@ -24,8 +24,9 @@ public interface PersonalDataRepository extends JpaRepository<PersonalDataEntity
 
     List<PersonalDataEntity> findAllByActiveTrueOrderByChildsNameAsc();
 
+    List<PersonalDataEntity> findAllByActiveFalseOrderByChildsNameAsc();
+
     @Query("SELECT COUNT(p) > 0 FROM PersonalDataEntity p WHERE p.childsName = :childsName")
     boolean existsByName(@Param("childsName") String childsName);
 
-    List<PersonalDataEntity> findAllByActiveFalseOrderByChildsNameAsc();
 }
