@@ -66,22 +66,40 @@ public class PersonalDataService {
         return EnumPersonalData.CREATED_PATIENT;
     }
 
-    public List<PatientResponseDto> listAllPatient() {
+    public List<PatientResponseDto> listAllPatientActive() {
 
-        return personalDataRepository.findAllByOrderByChildsNameAsc()
+        return personalDataRepository.findAllByActiveTrueOrderByChildsNameAsc()
                 .stream()
-                .filter(PersonalDataEntity::isActive)
+                .map(this::convertPatientResponse)
+                .collect(Collectors.toList());
+    }
+
+    public List<PatientResponseDto> listAllPatientDisabled() {
+
+        return personalDataRepository.findAllByActiveFalseOrderByChildsNameAsc()
+                .stream()
                 .map(this::convertPatientResponse)
                 .collect(Collectors.toList());
     }
 
     public EnumPersonalData disablePatient(long id) {
-        personalDataRepository.findById(id).ifPresent(patient -> {
-            patient.setActive(false);
-            personalDataRepository.save(patient);
-        });
+        return personalDataRepository.findById(id)
+                .map(patient -> {
+                    patient.setActive(false);
+                    personalDataRepository.save(patient);
+                    return EnumPersonalData.DISABLED_PATIENT;
+                })
+                .orElse(EnumPersonalData.ERROR_DISABLE_PATIENT);
+    }
 
-        return EnumPersonalData.DISABLED_PATIENT;
+    public EnumPersonalData enablePatient(long id) {
+        return personalDataRepository.findById(id)
+                .map(patient -> {
+                    patient.setActive(true);
+                    personalDataRepository.save(patient);
+                    return EnumPersonalData.ENABLE_PATIENT;
+                })
+                .orElse(EnumPersonalData.ERROR_ENABLE_PATIENT);
     }
 
     private void fillPersonalData(PersonalDataEntity personal, PatientRequestDto dto) {

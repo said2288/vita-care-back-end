@@ -46,31 +46,24 @@ public class PersonalDataEntity {
    
    private boolean active = true;
 
-   //@JsonIgnore
    @OneToOne(mappedBy = "personalDataPregnancyBirth")
    private PregnancyBirthEntity pregnancyBirth;
 
-   //@JsonIgnore
    @OneToOne(mappedBy = "personalDataMedicalHistory")
    private MedicalHistoryEntity medicalHistory;
 
-   //@JsonIgnore
    @OneToOne(mappedBy = "personalDataDevelopmentData")
    private DevelopmentDataEntity developmentData;
 
-   //@JsonIgnore
    @OneToOne(mappedBy = "personalDataFood")
    private FoodEntity food;
 
-   //@JsonIgnore
    @OneToOne(mappedBy = "personalDataUnfurl")
    private UnfurlEntity unfurl;
 
-    //@JsonIgnore
     @OneToOne(mappedBy = "personalDataPlay")
     private PlayEntity play;
 
-   //@JsonIgnore
    @OneToOne(mappedBy = "personalDataDailyLivingActivities")
    private DailyLivingActivitiesEntity dailyLivingActivities;
 }

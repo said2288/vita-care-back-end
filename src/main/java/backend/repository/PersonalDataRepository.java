@@ -5,6 +5,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 
@@ -21,8 +22,10 @@ public interface PersonalDataRepository extends JpaRepository<PersonalDataEntity
     @Override
     Optional<PersonalDataEntity> findById(Long id);
 
-    List<PersonalDataEntity> findAllByOrderByChildsNameAsc();
+    List<PersonalDataEntity> findAllByActiveTrueOrderByChildsNameAsc();
 
     @Query("SELECT COUNT(p) > 0 FROM PersonalDataEntity p WHERE p.childsName = :childsName")
     boolean existsByName(@Param("childsName") String childsName);
+
+    List<PersonalDataEntity> findAllByActiveFalseOrderByChildsNameAsc();
 }
