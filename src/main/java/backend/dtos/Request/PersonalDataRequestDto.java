@@ -11,6 +11,5 @@ public class PersonalDataRequestDto {
     private String withWhomLive;
     private String school;
     private String familyComplaints;
-    private boolean active;
 
 }

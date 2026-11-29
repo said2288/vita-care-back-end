@@ -91,7 +91,7 @@ public class PersonalDataService {
         personal.setWithWhomLive(dto.getPersonalData().getWithWhomLive());
         personal.setSchool(dto.getPersonalData().getSchool());
         personal.setFamilyComplaints(dto.getPersonalData().getFamilyComplaints());
-        personal.setActive(dto.getPersonalData().isActive());
+        personal.setActive(true);
     }
 
     private void saveAllRelations(PersonalDataEntity personal, PatientRequestDto dto) {
