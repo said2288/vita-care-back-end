@@ -20,23 +20,28 @@ public class DailyLivingActivitiesEntity {
     @GeneratedValue(strategy= GenerationType.AUTO)
     private Long id;
 
-    // Alimentar-se
+    // Alimentar-se - Campo vem preenchido do frontend fixo por uma das opções:
+    // Independente ou Semi independente ou Dependente
     @NotBlank(message = "Feeding may not be empty or null")
     private String feeding;
 
-    // Vestir-se/despir-se
+    // Vestir-se/despir-se - Campo vem preenchido do frontend fixo por uma das opções:
+    // Independente ou Semi independente ou Dependente
     @NotBlank(message = "Dressing/undressing may not be empty or null")
     private String dressingUndressing;
 
-    // Escovar os dentes
+    // Escovar os dentes - Campo vem preenchido do frontend fixo por uma das opções:
+    // Independente ou Semi independente ou Dependente
     @NotBlank(message = "Brush your teeth may not be empty or null")
     private String brushYourTeeth;
 
-    // Tomar banho
+    // Tomar banho - Campo vem preenchido do frontend fixo por uma das opções:
+    // Independente ou Semi independente ou Dependente
     @NotBlank(message = "Have a bath may not be empty or null")
     private String haveBath;
 
-    // Uso do Banheiro
+    // Uso do Banheiro - Campo vem preenchido do frontend fixo por uma das opções:
+    // Independente ou Semi independente ou Dependente
     @NotBlank(message = "Bathroom Use may not be empty or null")
     private String bathroomUse;
 

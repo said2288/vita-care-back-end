@@ -13,5 +13,6 @@ public class PatientRequestDto {
     private UnfurlRequestDto unfurl;
     private PlayRequestDto play;
     private DailyLivingActivitiesRequestDto dailyLivingActivities;
+    private SensoryModulationRequestDto sensoryModulation;
 
 }

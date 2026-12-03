@@ -61,11 +61,14 @@ public class PersonalDataEntity {
    @OneToOne(mappedBy = "personalDataUnfurl")
    private UnfurlEntity unfurl;
 
-    @OneToOne(mappedBy = "personalDataPlay")
-    private PlayEntity play;
+   @OneToOne(mappedBy = "personalDataPlay")
+   private PlayEntity play;
 
    @OneToOne(mappedBy = "personalDataDailyLivingActivities")
    private DailyLivingActivitiesEntity dailyLivingActivities;
+
+   @OneToOne(mappedBy = "personalDataSensoryModulation")
+   private SensoryModulationEntity sensoryModulation;
 }
 
 

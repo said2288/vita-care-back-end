@@ -31,6 +31,7 @@ public class PersonalDataService {
    private final UnfurlRepository unfurlRepository;
    private final PlayRepository playRepository;
    private final DailyLivingActivitiesRepository dailyLivingActivitiesRepository;
+   private final SensoryModulationRepository sensoryModulationRepository;
 
     PersonalDataService(PersonalDataRepository personalDataRepository,
                         PregnancyBirthRepository pregnancyBirthRepository,
@@ -39,8 +40,8 @@ public class PersonalDataService {
                         FoodRepository foodRepository,
                         UnfurlRepository unfurlRepository,
                         PlayRepository playRepository,
-                        DailyLivingActivitiesRepository dailyLivingActivitiesRepository
-                        ) {
+                        DailyLivingActivitiesRepository dailyLivingActivitiesRepository, SensoryModulationRepository sensoryModulationRepository
+    ) {
        this.personalDataRepository = personalDataRepository;
        this.pregnancyBirthRepository = pregnancyBirthRepository;
        this.medicalHistoryRepository = medicalHistoryRepository;
@@ -49,6 +50,7 @@ public class PersonalDataService {
        this.unfurlRepository = unfurlRepository;
        this.playRepository = playRepository;
        this.dailyLivingActivitiesRepository = dailyLivingActivitiesRepository;
+       this.sensoryModulationRepository = sensoryModulationRepository;
     }
 
     public EnumPersonalData creationFromPatient(PatientRequestDto dto) {
@@ -120,6 +122,7 @@ public class PersonalDataService {
         saveUnfurl(personal, dto);
         savePlay(personal, dto);
         saveDailyLiving(personal, dto);
+        saveSensoryModulation(personal, dto);
     }
 
     private void savePregnancyBirth(PersonalDataEntity personal, PatientRequestDto dto) {
@@ -205,6 +208,16 @@ public class PersonalDataService {
         dailyLivingActivitiesRepository.save(entity);
     }
 
+    private void saveSensoryModulation(PersonalDataEntity personal, PatientRequestDto dto) {
+        SensoryModulationEntity entity = new SensoryModulationEntity();
+        entity.setSuspendedEquipmentAcceptance(dto.getSensoryModulation().getSuspendedEquipmentAcceptance());
+        entity.setVestibularStimulationBehavior(dto.getSensoryModulation().getVestibularStimulationBehavior());
+        entity.setBehaviorAfterVestibularStimulation(dto.getSensoryModulation().getBehaviorAfterVestibularStimulation());
+
+        entity.setPersonalDataSensoryModulation(personal);
+        sensoryModulationRepository.save(entity);
+    }
+
     private PatientResponseDto convertPatientResponse(PersonalDataEntity personal) {
 
         PatientResponseDto response = new PatientResponseDto();
@@ -217,6 +230,7 @@ public class PersonalDataService {
         response.setUnfurl(mapperUnfurl(personal));
         response.setPlay(mapperPlay(personal));
         response.setDailyLivingActivities(mapperDailyLiving(personal));
+        response.setSensoryModulation(mapperSensoryModulation(personal));
 
         return response;
     }
@@ -323,6 +337,17 @@ public class PersonalDataService {
         dto.setHaveBath(personal.getDailyLivingActivities().getHaveBath());
         dto.setBathroomUse(personal.getDailyLivingActivities().getBathroomUse());
         dto.setPersonalCleanliness(personal.getDailyLivingActivities().getPersonalCleanliness());
+
+        return dto;
+    }
+
+    private SensoryModulationResponseDto mapperSensoryModulation(PersonalDataEntity personal) {
+        SensoryModulationResponseDto dto = new SensoryModulationResponseDto();
+
+        dto.setId(personal.getSensoryModulation().getId());
+        dto.setSuspendedEquipmentAcceptance(personal.getSensoryModulation().getSuspendedEquipmentAcceptance());
+        dto.setVestibularStimulationBehavior(personal.getSensoryModulation().getVestibularStimulationBehavior());
+        dto.setBehaviorAfterVestibularStimulation(personal.getSensoryModulation().getBehaviorAfterVestibularStimulation());
 
         return dto;
     }

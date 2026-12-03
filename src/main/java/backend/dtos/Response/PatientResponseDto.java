@@ -13,5 +13,6 @@ public class PatientResponseDto {
     private UnfurlResponseDto unfurl;
     private PlayResponseDto play;
     private DailyLivingActivitiesResponseDto dailyLivingActivities;
+    private SensoryModulationResponseDto sensoryModulation;
 
 }
